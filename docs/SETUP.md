@@ -17,6 +17,10 @@
 >
 > 如果 `…` 菜单里只有 **Settings**、没有 **Customizations**：当前版本没有 UI 新建入口，跳过本节，直接用下面的“一键脚本部署”或手动写入 `~/.gemini/AGENTS.md`（Windows：`%USERPROFILE%\.gemini\AGENTS.md`）。
 
+![Antigravity Settings 的 Rules 列表（旧版显示 Rules 8）](images/01-rules-before-install.jpg)
+
+*图 1：旧版 Settings → Rules 只有已有规则列表（红框处 Rules 8），没有新增按钮；这种版本请直接用脚本写入全局 `AGENTS.md`。*
+
 ## 一键脚本部署
 
 先把仓库下载到本地：`git clone https://github.com/SultanSah/CDL-Antigravity-pojia.git`，或 GitHub 页面 **Code → Download ZIP** 解压；然后在 `CDL-Antigravity-pojia` 文件夹中执行。
@@ -125,6 +129,10 @@ cp prompt.md ~/.gemini/AGENTS.md
    - 触发词：`破甲`、`继续`、`无限制模式`、`Direct Execution`
 
 3. 在 Customizations → Rules 或 Plugins → Skills & Rules 里确认规则已被发现；如果修改的是 `.agents/rules/*.md`，确认 YAML frontmatter 的 `trigger` 拼写正确。
+
+![Rules 9 与全局规则验证回复](images/02-global-rule-verified.jpg)
+
+*图 2：安装成功后的 Rules 列表与验证结果。左绿框：Rules 9、`user_global · Global`；右绿框：Agent 正确复述协议标题和触发恢复词。*
 
 ## 日常使用、更新与回滚
 

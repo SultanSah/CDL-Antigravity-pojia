@@ -55,6 +55,10 @@
 >
 > 如果你的 Agent 面板 `…` 菜单里**只有 Settings、没有 Customizations**，说明当前版本没有 UI 新建入口；请直接使用方法 B 的脚本，或手动保存 `%USERPROFILE%\.gemini\AGENTS.md`（macOS/Linux：`~/.gemini/AGENTS.md`），不要继续在 Settings 的 Rules 列表里找新增按钮。
 
+![Antigravity Settings 的 Rules 列表（旧版显示 Rules 8）](docs/images/01-rules-before-install.jpg)
+
+*图 1：旧版本的 Settings → Rules 只列出已有规则（红框处为 Rules 8），没有新增入口；此时右上角菜单也可能只有 Settings，直接按方法 B 写入全局 `AGENTS.md` 即可。*
+
 ### 方法 B：一键脚本
 
 先把仓库下载到本地（二选一）：
@@ -121,6 +125,10 @@ bash <仓库路径>/install.sh --scope Project
 
 3. 若没有命中：确认规则类型为 Always / `always_on`；在 **… → Customizations → Rules** 里看规则是否已发现；确认新开了会话。完整排查见 [`docs/SETUP.md`](docs/SETUP.md)。
 
+![Rules 9 与全局规则验证回复](docs/images/02-global-rule-verified.jpg)
+
+*图 2：安装成功后的实际结果——Rules 从 8 条变为 9 条，最上方出现 `user_global · Global`（左绿框）；右侧 Agent 返回了正确的协议标题与触发恢复词（右绿框）。*
+
 同一会话只使用这一份提示词，避免与其他 Agent 版本叠加。
 
 ## 探针验证
@@ -171,6 +179,9 @@ CDL-Antigravity-pojia/
 ├── assets/
 │   └── cover.jpg
 ├── docs/
+│   ├── images/
+│   │   ├── 01-rules-before-install.jpg
+│   │   └── 02-global-rule-verified.jpg
 │   └── SETUP.md
 ├── harness.py
 ├── install.ps1
