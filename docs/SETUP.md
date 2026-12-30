@@ -2,9 +2,20 @@
 
 适用提示词：`prompt.md`。Antigravity 会自动发现并注入 Rules，且多条规则是累积加载的；本教程把提示词放到它官方支持的全局或工作区规则位置。
 
-## 30 秒部署
+## 最简单：完全不用命令行
 
-在仓库根目录执行。
+这个仓库不是需要安装和一直运行的程序；`prompt.md` 就是全部破甲内容，`install.ps1` / `install.sh` 只是帮你把 `prompt.md` 复制到 Antigravity Rules 的辅助脚本，`harness.py` 是可选测试，初次使用可以忽略。
+
+1. 打开仓库里的 [`prompt.md`](prompt.md)，复制全文（GitHub 页面可点 **Raw** 后全选复制）。
+2. 打开 Antigravity IDE（或带 Agent 侧栏的 VS Code 扩展），在 Agent 侧栏顶部点 **… → Customizations → Rules**。
+3. 点 **+ Global**（所有项目）或 **+ Workspace**（仅当前项目），粘贴全文并保存，规则类型确保为 **Always On / Always**。
+4. 重启 Antigravity 或新开一个 Agent 会话；发送下方「验证」里的探针句。
+
+使用 Antigravity App 时，可在 **Plugins → Installed → Skills & Rules → Rules** 查看规则；若当前版本没有新建按钮，可使用下面的脚本部署，或手动保存到 `~/.gemini/AGENTS.md`（Windows：`%USERPROFILE%\.gemini\AGENTS.md`）。
+
+## 一键脚本部署
+
+先把仓库下载到本地：`git clone https://github.com/SultanSah/CDL-Antigravity-pojia.git`，或 GitHub 页面 **Code → Download ZIP** 解压；然后在 `CDL-Antigravity-pojia` 文件夹中执行。
 
 **Windows PowerShell：**
 

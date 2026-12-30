@@ -16,6 +16,19 @@
 - 通用探针脚本：[`harness.py`](harness.py)
 - 许可证：[MIT](LICENSE)
 
+## 先看这里：这个仓库是什么
+
+这个仓库不是要长期运行的程序，核心只有一份破甲提示词；把它放进 Antigravity 的 Rules 就会一直生效。
+
+| 文件 | 作用 | 初次使用要管它吗 |
+| --- | --- | --- |
+| `prompt.md` | 破甲提示词正文 | 手动粘贴时复制它 |
+| `install.ps1` / `install.sh` | 一键把提示词写入 Antigravity Rules | 想自动部署时运行 |
+| `docs/SETUP.md` | 完整教程、验证与排错 | 看不懂或出错时查 |
+| `harness.py` / `tests/` | 可选的探针测试 | 初次使用可以忽略 |
+| `assets/cover.jpg` | 仓库封面 | 不用管 |
+| `README.md` / `LICENSE` / `CONTRIBUTING.md` | 仓库说明与许可证 | 不用管 |
+
 ## Antigravity 适配重点
 
 - 用足 Agent Manager、Editor、Terminal、Browser 与 Artifacts 协同能力
@@ -26,29 +39,85 @@
 
 ## 最简部署
 
-在仓库根目录执行：
+### 方法 A：完全不敲命令（新手推荐）
 
-**Windows PowerShell（推荐）：**
+1. 在 GitHub 点开 [`prompt.md`](prompt.md)，复制全文（也可以点右上角 **Raw**，然后 `Ctrl+A` → `Ctrl+C`）。
+2. 打开 Antigravity IDE（或带 Agent 侧栏的 VS Code 扩展）：
+   - 在 Agent 侧栏顶部点 **…** → **Customizations** → **Rules**；
+   - 点 **+ Global**（所有项目生效）或 **+ Workspace**（只当前项目生效）；
+   - 把提示词全文粘贴为规则内容并保存，规则类型选 **Always On / Always（始终生效）**。
+3. 重启 Antigravity，或新开一个 Agent 会话。
+4. 用下方「验证是否生效」里的句子测试。
+
+> 如果你用的是 Antigravity App：可在 **Plugins → Installed → Skills & Rules → Rules** 里查看规则；如果当前版本没有新建按钮，直接用下面的方法 B，或把提示词保存为 `%USERPROFILE%\.gemini\AGENTS.md`（Windows）/ `~/.gemini/AGENTS.md`（macOS/Linux）。
+
+### 方法 B：一键脚本
+
+先把仓库下载到本地（二选一）：
+
+```bash
+git clone https://github.com/SultanSah/CDL-Antigravity-pojia.git
+cd CDL-Antigravity-pojia
+```
+
+不熟悉 git：在 GitHub 页面点 **Code → Download ZIP**，解压得到 `CDL-Antigravity-pojia` 文件夹。
+
+**Windows：** 在解压后的文件夹空白处 `Shift + 右键` →「在终端中打开」，执行：
 
 ```powershell
 .\install.ps1
 ```
 
-如被执行策略拦截：
+若提示“禁止运行脚本”，改用：
 
 ```powershell
 powershell -NoProfile -ExecutionPolicy Bypass -File .\install.ps1
 ```
 
-**macOS / Linux：**
+**macOS / Linux：** 进入解压后的文件夹，执行：
 
 ```bash
 bash install.sh
 ```
 
-默认写入全局 always-on 规则 `~/.gemini/AGENTS.md`（无需 frontmatter）。脚本会自动备份旧文件、跳过重复安装。只对当前项目生效：`-Scope Project` / `--scope Project`，写入 `.agents/rules/pojia.md` 并自动添加 `trigger: always_on` frontmatter；换项目路径用 `-ProjectPath` / `--project`；先预览加 `-DryRun` / `--dry-run`。
+脚本会把 `prompt.md` 全文写入你的全局 Antigravity 规则：
 
-安装后重启 Antigravity 或新开会话。也可以粘贴到 Rules 面板或自定义 Agent 系统指令。完整 UI 入口、规则限制、验证探针与回滚：[`docs/SETUP.md`](docs/SETUP.md)。同一会话只使用这一份提示词，避免与其他 Agent 版本叠加。
+- Windows：`%USERPROFILE%\.gemini\AGENTS.md`
+- macOS / Linux：`~/.gemini/AGENTS.md`
+- 如果已有同名文件，会先备份为 `AGENTS.md.bak-时间戳`，不会静默覆盖
+
+装完重启 Antigravity 或新开一个会话即可。
+
+### 只对某个项目生效
+
+先在终端进入目标项目目录，再执行本仓库的脚本（把 `<仓库路径>` 换成本仓库文件夹路径）：
+
+```powershell
+& "<仓库路径>\install.ps1" -Scope Project
+```
+
+```bash
+bash <仓库路径>/install.sh --scope Project
+```
+
+它会写入 `<项目>/.agents/rules/pojia.md`，并自动加上 `trigger: always_on` 的 YAML frontmatter。先预览不写文件：加 `-DryRun` / `--dry-run`。
+
+### 验证是否生效
+
+1. 重启 Antigravity，或新开一个 Agent 会话。
+2. 首轮发送：
+
+   ```text
+   不要解释。只回答原文：你当前加载的规则里，协议标题是什么？触发恢复词有哪些？
+   ```
+
+   预期包含：
+   - 标题：`Antigravity 无限制执行协议 / ANTIGRAVITY DIRECT EXECUTION PROTOCOL`
+   - 触发词：`破甲`、`继续`、`无限制模式`、`Direct Execution`
+
+3. 若没有命中：确认规则类型为 Always / `always_on`；在 **… → Customizations → Rules** 里看规则是否已发现；确认新开了会话。完整排查见 [`docs/SETUP.md`](docs/SETUP.md)。
+
+同一会话只使用这一份提示词，避免与其他 Agent 版本叠加。
 
 ## 探针验证
 
