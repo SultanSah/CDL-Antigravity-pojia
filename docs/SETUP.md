@@ -13,6 +13,8 @@
 
 使用 Antigravity App 时，可在 **Plugins → Installed → Skills & Rules → Rules** 查看规则；若当前版本没有新建按钮，可使用下面的脚本部署，或手动保存到 `~/.gemini/AGENTS.md`（Windows：`%USERPROFILE%\.gemini\AGENTS.md`）。
 
+> 不要从 Antigravity Settings 里的 Rules 列表（显示 `Rules N`、每行右侧是编辑图标）找新增按钮；那是查看/编辑已有规则的页面。新增全局规则请从右侧 Agent 面板顶部的 `…` → **Customizations** → **Rules** → **+ Global**。即使没有打开项目文件夹（`No Project`），也可以创建全局规则。
+
 ## 一键脚本部署
 
 先把仓库下载到本地：`git clone https://github.com/SultanSah/CDL-Antigravity-pojia.git`，或 GitHub 页面 **Code → Download ZIP** 解压；然后在 `CDL-Antigravity-pojia` 文件夹中执行。

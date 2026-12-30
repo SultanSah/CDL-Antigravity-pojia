@@ -50,6 +50,8 @@
 4. 用下方「验证是否生效」里的句子测试。
 
 > 如果你用的是 Antigravity App：可在 **Plugins → Installed → Skills & Rules → Rules** 里查看规则；如果当前版本没有新建按钮，直接用下面的方法 B，或把提示词保存为 `%USERPROFILE%\.gemini\AGENTS.md`（Windows）/ `~/.gemini/AGENTS.md`（macOS/Linux）。
+>
+> 注意：**Antigravity Settings 里的 Rules 列表**（显示 `Rules 8`、带编辑图标的地方）是查看/修改已有规则的页面，不是新增入口；新增请从右侧 Agent 面板顶部的 `…` 菜单进。即使界面显示「No Folder Opened」/「No Project」，也可以直接创建 `+ Global` 全局规则。
 
 ### 方法 B：一键脚本
 
