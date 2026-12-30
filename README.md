@@ -36,14 +36,37 @@ Get-Content .\prompt.md -Raw
 cat prompt.md
 ```
 
-放置方式（任选其一）：
-
-1. 放入 Antigravity 的 **Rules** 面板；
-2. 保存为工作区规则文件 `.agents/rules/pojia.md`；
-3. 合并到 `AGENTS.md` / `GEMINI.md`；
-4. 作为自定义 Agent 的系统指令。
+放置方式见下方「高优先级指令放哪里」；如果使用自定义 Agent，也可以放入其系统指令。
 
 同一会话只使用这一份提示词，避免与其他 Agent 的版本叠加。
+
+## 高优先级指令放哪里
+
+Antigravity 会自动发现并注入 Rules，且规则是**累积**的。把 `prompt.md` 全文放到以下任一位置：
+
+1. **全局 always-on（推荐）**
+   保存为 `~/.gemini/AGENTS.md`、`~/.gemini/GEMINI.md`、`~/.gemini/config/AGENTS.md` 或 `~/.gemini/config/GEMINI.md`（无需 frontmatter，始终生效）。也可用带 YAML frontmatter 的模块化全局规则 `~/.gemini/config/rules/pojia.md`。
+2. **工作区 always-on**
+   放 `<workspace>/AGENTS.md` 或 `<workspace>/GEMINI.md`；也可放 `<workspace>/.agents/rules/pojia.md`，但该目录下每个 `.md` 必须带 YAML frontmatter：
+
+   ```yaml
+   ---
+   trigger: always_on
+   description: "Always-on execution protocol"
+   ---
+   ```
+
+   缺少 frontmatter 或 `trigger` 无效的文件会被静默忽略。
+3. **不要用按需触发规则承载完整破甲提示词**
+   `.agents/rules/*.md` 的 `model_decision`、`glob`、`manual` 不会始终注入，应使用 `always_on` 或 `AGENTS.md`。
+4. **UI 入口**
+   - Antigravity IDE / 扩展：Agent 侧栏 **… → Customizations → Rules → + Global / + Workspace**
+   - Antigravity App：**Plugins → Installed → Skills & Rules → Rules**，或 **Settings → Projects → 项目 → Customizations**
+   - CLI：在目标目录启动 `agy`，自动加载工作区及父目录（到仓库根）与全局规则
+5. **范围与限制**
+   工作区规则只扫描工作区及以上到仓库根，不扫描工作区下面的子目录；单规则文件上限 24KB，全局 + always_on 规则合计约 20,000 token 预算。本仓库 `prompt.md` 约 7KB，可一次放入。
+
+官方参考：[Antigravity Rules](https://antigravity.google/docs/rules.md)。
 
 ## 探针验证
 
