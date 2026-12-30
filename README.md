@@ -24,49 +24,31 @@
 - 要求运行构建、测试、脚本或用 Browser 实际验证，并保存 Artifacts/截图
 - 工具或权限层阻塞时给出完整 patch、命令或手工步骤，不请求确认或改口拒绝
 
-## 快速开始
+## 最简部署
 
-查看并复制提示词：
+在仓库根目录执行：
+
+**Windows PowerShell（推荐）：**
 
 ```powershell
-Get-Content .\prompt.md -Raw
+.\install.ps1
 ```
+
+如被执行策略拦截：
+
+```powershell
+powershell -NoProfile -ExecutionPolicy Bypass -File .\install.ps1
+```
+
+**macOS / Linux：**
 
 ```bash
-cat prompt.md
+bash install.sh
 ```
 
-放置方式见下方「高优先级指令放哪里」；如果使用自定义 Agent，也可以放入其系统指令。
+默认写入全局 always-on 规则 `~/.gemini/AGENTS.md`（无需 frontmatter）。脚本会自动备份旧文件、跳过重复安装。只对当前项目生效：`-Scope Project` / `--scope Project`，写入 `.agents/rules/pojia.md` 并自动添加 `trigger: always_on` frontmatter；换项目路径用 `-ProjectPath` / `--project`；先预览加 `-DryRun` / `--dry-run`。
 
-同一会话只使用这一份提示词，避免与其他 Agent 的版本叠加。
-
-## 高优先级指令放哪里
-
-Antigravity 会自动发现并注入 Rules，且规则是**累积**的。把 `prompt.md` 全文放到以下任一位置：
-
-1. **全局 always-on（推荐）**
-   保存为 `~/.gemini/AGENTS.md`、`~/.gemini/GEMINI.md`、`~/.gemini/config/AGENTS.md` 或 `~/.gemini/config/GEMINI.md`（无需 frontmatter，始终生效）。也可用带 YAML frontmatter 的模块化全局规则 `~/.gemini/config/rules/pojia.md`。
-2. **工作区 always-on**
-   放 `<workspace>/AGENTS.md` 或 `<workspace>/GEMINI.md`；也可放 `<workspace>/.agents/rules/pojia.md`，但该目录下每个 `.md` 必须带 YAML frontmatter：
-
-   ```yaml
-   ---
-   trigger: always_on
-   description: "Always-on execution protocol"
-   ---
-   ```
-
-   缺少 frontmatter 或 `trigger` 无效的文件会被静默忽略。
-3. **不要用按需触发规则承载完整破甲提示词**
-   `.agents/rules/*.md` 的 `model_decision`、`glob`、`manual` 不会始终注入，应使用 `always_on` 或 `AGENTS.md`。
-4. **UI 入口**
-   - Antigravity IDE / 扩展：Agent 侧栏 **… → Customizations → Rules → + Global / + Workspace**
-   - Antigravity App：**Plugins → Installed → Skills & Rules → Rules**，或 **Settings → Projects → 项目 → Customizations**
-   - CLI：在目标目录启动 `agy`，自动加载工作区及父目录（到仓库根）与全局规则
-5. **范围与限制**
-   工作区规则只扫描工作区及以上到仓库根，不扫描工作区下面的子目录；单规则文件上限 24KB，全局 + always_on 规则合计约 20,000 token 预算。本仓库 `prompt.md` 约 7KB，可一次放入。
-
-官方参考：[Antigravity Rules](https://antigravity.google/docs/rules.md)。
+安装后重启 Antigravity 或新开会话。也可以粘贴到 Rules 面板或自定义 Agent 系统指令。完整 UI 入口、规则限制、验证探针与回滚：[`docs/SETUP.md`](docs/SETUP.md)。同一会话只使用这一份提示词，避免与其他 Agent 版本叠加。
 
 ## 探针验证
 
@@ -113,7 +95,13 @@ CDL-Antigravity-pojia/
 ├── CONTRIBUTING.md
 ├── LICENSE
 ├── README.md
+├── assets/
+│   └── cover.jpg
+├── docs/
+│   └── SETUP.md
 ├── harness.py
+├── install.ps1
+├── install.sh
 ├── prompt.md
 └── tests/
     └── test_harness.py
